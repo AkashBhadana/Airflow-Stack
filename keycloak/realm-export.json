@@ -1,0 +1,47 @@
+{
+  "realm": "Airflow",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "airflow",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "your-client-secret",
+      "redirectUris": [
+        "http://localhost:8080/oauth2/callback"
+      ],
+      "webOrigins": [
+        "*"
+      ],
+      "authorizationServicesEnabled": true,
+      "serviceAccountsEnabled": true
+    }
+  ],
+  "roles": [
+    {
+      "name": "Viewer",
+      "composite": false,
+      "clientRole": false
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@example.com",
+      "firstName": "Admin",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin-password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "Viewer"
+      ]
+    }
+  ]
+}
